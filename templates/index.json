@@ -1,0 +1,46 @@
+{
+  "sections": {
+    "hero": {
+      "type": "bento-accordion",
+      "settings": {
+        "speed": 6,
+        "autoplay": true,
+        "fill": 5
+      }
+    },
+    "board": {
+      "type": "bento-board",
+      "settings": {
+        "pick": "new",
+        "scheme": "base"
+      }
+    },
+    "more": {
+      "type": "featured-products",
+      "settings": {
+        "pick": "more",
+        "limit": 8,
+        "columns": 4
+      }
+    },
+    "reviews": {
+      "type": "testimonials",
+      "settings": {
+        "scheme": "base"
+      }
+    },
+    "news": {
+      "type": "newsletter",
+      "settings": {
+        "scheme": "base"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "board",
+    "more",
+    "reviews",
+    "news"
+  ]
+}

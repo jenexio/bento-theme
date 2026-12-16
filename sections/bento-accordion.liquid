@@ -1,0 +1,97 @@
+{%- comment -%}
+  Bento's slider: all slides stand side by side as tiles. The active one opens wide and shows
+  its picture whole with the words; the others close into narrow tiles with their title turned
+  on its side. When the platform's data-jx-slideshow moves data-active, the tiles slide open and
+  shut (flex-grow). On a phone the tiles stack and open downwards. Slides are the store's own
+  (Marketing → Sliders) topped up with the newest products; without the script the first one
+  stays open.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign slides = s.items
+  if slides.size < s.fill
+    assign need = s.fill | minus: slides.size
+    assign extra = collections['all'].products | where: 'featured_image' | slice: 0, need
+    assign slides = slides | concat: extra
+  endif
+  assign slides = slides | slice: 0, 6
+  assign count = slides.size
+-%}
+<section class="ba" aria-roledescription="carousel" aria-label="{{ 'slideshow.label' | t }}">
+  <div class="page-width">
+  {%- if count == 0 -%}
+    <div class="ba__empty">
+      <h1 class="ba__title">{{ 'slideshow.empty_title' | t }}</h1>
+      <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'slideshow.shop_all' | t }}</a>
+    </div>
+  {%- else -%}
+  <div class="ba__show" data-jx-slideshow{% if s.autoplay and count > 1 %} data-jx-autoplay="{{ s.speed | times: 1000 }}"{% endif %}>
+  <div class="ba__track">
+    {%- for item in slides -%}
+      {%- liquid
+        if item.featured_image != blank
+          assign image = item.featured_image
+          assign title = item.title
+          assign text = item.description | strip_html | truncatewords: 14
+          assign url = item.url
+          assign label = 'slideshow.view_product' | t
+          assign price = item.price
+        else
+          assign image = item.image | default: item.product.featured_image
+          assign title = item.title | default: item.product.title
+          assign text = item.text
+          assign url = item.url | default: item.product.url
+          assign label = item.button_label | default: s.button_label
+          if label == blank
+            assign label = 'slideshow.discover' | t
+          endif
+          assign price = item.product.price
+        endif
+      -%}
+      <article class="ba__tile" data-jx-slide{% if forloop.first %} data-active{% endif %} aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ count }}"{{ item.attributes }}>
+        <div class="ba__pic">
+          {%- if image != blank -%}
+            <img class="ba__bg" src="{{ image | image_url }}" alt="" aria-hidden="true" loading="lazy">
+            <img class="ba__img" src="{{ image | image_url }}" alt="{{ title | escape }}"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+          {%- endif -%}
+        </div>
+        <span class="ba__side" aria-hidden="true"><b>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</b>{{ title | truncate: 34 }}</span>
+        <div class="ba__text">
+          <span class="ba__idx">{{ forloop.index | prepend: '0' | slice: -2, 2 }} / {{ count | prepend: '0' | slice: -2, 2 }}</span>
+          {%- if forloop.first -%}<h1 class="ba__title">{{ title }}</h1>{%- else -%}<h2 class="ba__title">{{ title }}</h2>{%- endif -%}
+          {%- if text != blank -%}<p class="ba__body">{{ text }}</p>{%- endif -%}
+          <div class="ba__actions">
+            {%- if url != blank -%}<a class="button" href="{{ url }}">{{ label }}</a>{%- endif -%}
+            {%- if price -%}<span class="ba__price">{{ price | money }}</span>{%- endif -%}
+          </div>
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+  {%- if count > 1 -%}
+    <div class="ba__nav">
+      <button class="ba__arrow" type="button" data-jx-slide-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'arrow-left', size: 16 %}</button>
+      <button class="ba__arrow" type="button" data-jx-slide-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'arrow-right', size: 16 %}</button>
+    </div>
+  {%- endif -%}
+  </div>
+  {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.bento_accordion.name",
+  "class": "section-ba",
+  "jx_category": "hero",
+  "blocks": [{ "type": "slide-item" }],
+  "settings": [
+    { "type": "store_items", "id": "items", "source": "slides", "item_block": "slide-item", "label": "t:sections.slideshow.slides" },
+    { "type": "text", "id": "button_label", "label": "t:sections.slideshow.button_label" },
+    { "type": "checkbox", "id": "autoplay", "label": "t:sections.slideshow.autoplay", "default": true },
+    { "type": "range", "id": "speed", "label": "t:sections.slideshow.speed", "min": 3, "max": 12, "step": 1, "unit": "s", "default": 6 },
+    { "type": "range", "id": "fill", "label": "t:sections.dune_hero.fill", "min": 0, "max": 6, "step": 1, "default": 5 }
+  ],
+  "presets": [{ "name": "t:sections.bento_accordion.name" }]
+}
+{% endschema %}

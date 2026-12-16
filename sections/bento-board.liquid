@@ -1,0 +1,89 @@
+{%- comment -%}
+  A bento board: one large product tile, a coloured tile with the shop's words and a button,
+  small product tiles, and a wide tile with the shop's promises (Thème → Points forts, or three
+  usual ones). Every tile has the same small radius and gap, like a box of compartments.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign source = s.collection | default: collections['all']
+  assign products = source.products
+  if s.pick == 'sale'
+    assign products = products | where: 'compare_at_price'
+  elsif s.pick == 'more'
+    assign products = products | reverse
+  endif
+  assign products = products | slice: 0, 5
+  assign title = s.title
+  if title == blank
+    assign title = 'bento.title' | t
+  endif
+  assign text = s.text
+  if text == blank
+    assign text = 'bento.text' | t: shop: shop.name
+  endif
+  assign promises = s.promises
+-%}
+<section class="bb" data-scheme="{{ s.scheme }}">
+  <div class="page-width">
+    <ul class="bb__grid" role="list">
+      {%- for product in products -%}
+        {%- if forloop.index == 2 -%}
+          <li class="bb__cell bb__cell--words">
+            <h2 class="bb__title">{{ title }}</h2>
+            <p class="bb__text">{{ text }}</p>
+            <a class="button" href="{{ source.url }}">{{ 'slideshow.shop_all' | t }}</a>
+          </li>
+        {%- endif -%}
+        <li class="bb__cell{% if forloop.first %} bb__cell--big{% endif %}">
+          <a class="bb__card" href="{{ product.url }}">
+            <span class="bb__pic">
+              {%- if product.featured_image -%}<img src="{{ product.featured_image | image_url }}" alt="" loading="lazy">{%- endif -%}
+            </span>
+            <span class="bb__meta">
+              <span class="bb__name">{{ product.title }}</span>
+              {% render 'price', product: product %}
+            </span>
+            {%- if product.compare_at_price > product.price -%}<span class="bb__tag">-{{ product.discount_percent | default: 0 | round }}%</span>{%- endif -%}
+          </a>
+        </li>
+      {%- endfor -%}
+      <li class="bb__cell bb__cell--promises">
+        <ul class="bb__promises" role="list">
+          {%- if promises.size > 0 -%}
+            {%- for item in promises limit: 3 -%}<li{{ item.attributes }}>{% render 'fa-icon', fa: item.icon, size: 22 %}<span>{{ item.title }}</span></li>{%- endfor -%}
+          {%- else -%}
+            <li>{% render 'icon', name: 'truck', size: 22 %}<span>{{ 'highlights.delivery' | t }}</span></li>
+            <li>{% render 'icon', name: 'shield', size: 22 %}<span>{{ 'highlights.payment' | t }}</span></li>
+            <li>{% render 'icon', name: 'return', size: 22 %}<span>{{ 'highlights.returns' | t }}</span></li>
+          {%- endif -%}
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.bento_board.name",
+  "class": "section-bb",
+  "jx_category": "products",
+  "blocks": [{ "type": "highlight-item" }],
+  "settings": [
+    { "type": "text", "id": "title", "label": "t:general.title" },
+    { "type": "textarea", "id": "text", "label": "t:general.text" },
+    { "type": "collection", "id": "collection", "label": "t:sections.featured.collection" },
+    {
+      "type": "select", "id": "pick", "label": "t:sections.featured.pick", "default": "new",
+      "options": [
+        { "value": "new", "label": "t:sections.featured.pick_new" },
+        { "value": "sale", "label": "t:sections.featured.pick_sale" },
+        { "value": "more", "label": "t:sections.featured.pick_more" }
+      ]
+    },
+    { "type": "store_items", "id": "promises", "source": "highlights", "item_block": "highlight-item", "label": "t:sections.highlights.items" },
+    { "type": "select", "id": "scheme", "label": "t:general.scheme", "default": "base",
+      "options": [{ "value": "base", "label": "t:general.scheme_base" }, { "value": "surface", "label": "t:general.scheme_surface" }] }
+  ],
+  "presets": [{ "name": "t:sections.bento_board.name" }]
+}
+{% endschema %}
