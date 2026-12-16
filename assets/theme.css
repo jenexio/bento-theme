@@ -105,3 +105,9 @@ main > * + * { margin-top: 0; }
 /* numbers like « 01 / 05 » keep their order in Arabic; English names cut on their own end */
 [dir="rtl"] .ba__idx { direction: ltr; text-align: right; }
 .bb__name { unicode-bidi: plaintext; }
+
+/* Product page: two white compartments on the grey board. */
+.product[data-layout="panel"] .product__info, .product__media { background: var(--c-bg); border-radius: calc(var(--radius) * 2); }
+.product__media { padding: .75rem; }
+.product[data-layout="panel"] .product__info { background: var(--c-bg); border: 1px solid var(--c-border); }
+.product[data-layout="panel"] .product__promises { background: var(--c-surface); }
