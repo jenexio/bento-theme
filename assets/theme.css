@@ -24,7 +24,8 @@ main > * + * { margin-top: 0; }
 .ba__tile { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: var(--radius); background: var(--c-bg); transition: flex-grow .9s var(--ease); cursor: default; }
 .ba__tile[data-active] { flex-grow: 6; }
 .ba__pic { position: absolute; inset: 0; }
-.ba__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.9); transition: filter .9s, transform 1.2s var(--ease); }
+/* behind the tile: only a soft colour field made from the picture (never a cut slice of the product) */
+.ba__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(28px) saturate(1.1) brightness(1.08); transform: scale(1.2); transition: filter .9s, transform 1.2s var(--ease); }
 .ba__img { position: absolute; top: 50%; inset-inline-end: 4%; width: 50%; height: auto; max-height: 82%; object-fit: contain; transform: translateY(-50%) scale(.92); opacity: 0; border-radius: var(--radius); box-shadow: 0 30px 50px -30px rgba(0, 0, 0, .55); transition: opacity .5s, transform .9s var(--ease); }
 .ba__tile[data-active] .ba__bg { filter: blur(28px) saturate(1.1) brightness(1.08); transform: scale(1.2); }
 .ba__tile[data-active] .ba__img { opacity: 1; transform: translateY(-50%); transition-delay: .45s; }

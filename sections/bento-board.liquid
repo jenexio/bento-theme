@@ -43,7 +43,7 @@
               <span class="bb__name">{{ product.title }}</span>
               {% render 'price', product: product %}
             </span>
-            {%- if product.compare_at_price > product.price -%}<span class="bb__tag">-{{ product.discount_percent | default: 0 | round }}%</span>{%- endif -%}
+            {%- if product.compare_at_price > product.price -%}<span class="bb__tag" dir="ltr">-{{ product.discount_percent | default: 0 | round }}%</span>{%- endif -%}
           </a>
         </li>
       {%- endfor -%}
