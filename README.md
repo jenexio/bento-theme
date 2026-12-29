@@ -3,8 +3,8 @@
 <p align="center"><em>A light grey board of white compartments: an accordion slider whose tiles open wide, a bento board of products, words and promises. For tech accessories, home goods and modern brands.</em></p>
 
 <p align="center">
-  <a href="https://github.com/jenexio/bento-theme/releases/latest/download/bento-theme-1.2.0.zip"><img alt="Download" src="https://img.shields.io/badge/download-bento--theme--1.2.0.zip-2f4bff?style=flat-square"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-1.2.0-151515?style=flat-square">
+  <a href="https://github.com/jenexio/bento-theme/releases/latest/download/bento-theme-1.3.0.zip"><img alt="Download" src="https://img.shields.io/badge/download-bento--theme--1.3.0.zip-2f4bff?style=flat-square"></a>
+  <img alt="Version" src="https://img.shields.io/badge/version-1.3.0-151515?style=flat-square">
   <img alt="Languages" src="https://img.shields.io/badge/languages-FR%20%C2%B7%20EN%20%C2%B7%20AR-151515?style=flat-square">
   <img alt="Licence" src="https://img.shields.io/badge/licence-MIT-151515?style=flat-square">
 </p>
@@ -53,7 +53,7 @@ The slider takes the store's slides (Marketing → Slides). When there are fewer
 
 ## Install
 
-1. Download [`bento-theme-1.2.0.zip`](https://github.com/jenexio/bento-theme/releases/latest/download/bento-theme-1.2.0.zip).
+1. Download [`bento-theme-1.3.0.zip`](https://github.com/jenexio/bento-theme/releases/latest/download/bento-theme-1.3.0.zip).
 2. In Jenexio: **Online store → Themes → Add a theme → Import a zip**.
 3. Open **Personnaliser** to set the colours, fonts and sections, then **Publish**.
 
@@ -74,6 +74,11 @@ templates/   which sections each page shows
 Edit them in Jenexio's code editor, or here, then zip these folders and import the zip again.
 
 ## Changes
+
+**1.3.0**
+
+- The cart icon opens a panel at the side of the page: photo, chosen options (size, colour…), quantity, total, checkout. Four designs, seven ways to open, every detail can be shown or hidden in « Customize » → Header → Cart.
+- Any block can be added to the header.
 
 **1.2.0**
 
